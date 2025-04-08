@@ -1,0 +1,33 @@
+CMakeFiles/cap_template.dir/cli.c.o: \
+ /home/farissara/pico/cap_template/cli.c \
+ /home/farissara/pico/cap_template/cli.h \
+ /home/farissara/pico/cap_template/flash_ops.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/lib/gcc/arm-none-eabi/13.3.1/include/stdint.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/stdint.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/machine/_default_types.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/features.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/_newlib_version.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/_intsup.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/_stdint.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/lib/gcc/arm-none-eabi/13.3.1/include/stddef.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/stdio.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/_ansi.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/newlib.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/config.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/machine/ieeefp.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/cdefs.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/lib/gcc/arm-none-eabi/13.3.1/include/stdarg.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/reent.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/_ansi.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/_types.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/machine/_types.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/lock.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/stdio.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/stdlib.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/machine/stdlib.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/alloca.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/string.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/_locale.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/strings.h \
+ /home/farissara/.pico-sdk/toolchain/13_3_Rel1/arm-none-eabi/include/sys/string.h \
+ /home/farissara/pico/cap_template/custom_fgets.h

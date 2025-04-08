@@ -1,0 +1,6 @@
+# Hashes of file build rules.
+4a12b234210af1c1de3a4afdb5230f13 pico-sdk/src/rp2040/boot_stage2/CMakeFiles/bs2_default_bin
+43172b336ed6745a03fe6b3cbb372205 pico-sdk/src/rp2040/boot_stage2/bs2_default.bin
+b9aa8caa5b2f39e0c409a74b18212fca pico-sdk/src/rp2040/boot_stage2/bs2_default_padded_checksummed.S
+ef0cc8bf66add51c404c8cfb7a7cbb06 pico-sdk/src/rp2_common/pico_cyw43_driver/CMakeFiles/cyw43_driver_picow_cyw43_bus_pio_spi_pio_h
+4d441b90cad61f340db6ff601a588f4e pico-sdk/src/rp2_common/pico_cyw43_driver/cyw43_bus_pio_spi.pio.h
