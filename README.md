@@ -1,5 +1,30 @@
 # CAP Worksheet 1 Part 1 
 
+## Table of Contents
+- [Introduction](#introduction)
+- [Understanding Flash Memory on Pico](#understanding-flash-memory-on-pico)
+- [Features of This Project](#features-of-this-project)
+  - [Implemented Features](#implemented-features)
+- [File Structure](#file-structure)
+- [Dependencies](#dependencies)
+- [Building the Project](#building-the-project)
+- [Running the Project](#running-the-project)
+- [CLI Commands](#cli-commands)
+  - [Writing Data to Flash](#writing-data-to-flash)
+  - [Reading Data from Flash](#reading-data-from-flash)
+  - [Erasing a Flash Sector](#erasing-a-flash-sector)
+- [Code Explanation](#code-explanation)
+- [Safety Considerations](#safety-considerations)
+- [Task 2](#task-2)
+  - [Overview](#overview)
+  - [Features](#features)
+  - [CLI Commands](#cli-commands-1)
+    - [Writing Data to Flash](#writing-data-to-flash-1)
+    - [Reading Data from Flash](#reading-data-from-flash-1)
+    - [Erasing a Flash Sector](#erasing-a-flash-sector-1)
+  - [Code Explanation](#code-explanation-1)
+  - [Safety Considerations](#safety-considerations-1)
+  
 ## Introduction
 This project explores flash memory operations on the Raspberry Pi Pico, a microcontroller board.  The goal is to develop safe and efficient methods for writing, reading and erasing data in the Pico's internal flash memory while ensuring data integrity and preventing unintended memory corruption.
 
