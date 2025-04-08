@@ -5,78 +5,62 @@
 #include "hardware/flash.h"
 #include "hardware/sync.h"
 
-#define FLASH_TARGET_OFFSET (256 * 1024) // Offset where user data starts (256KB into flash)
-#define FLASH_SIZE PICO_FLASH_SIZE_BYTES // Total flash size available
+#define FLASH_TARGET_OFFSET (256 * 1024) // User data starts at 256KB
+#define FLASH_SIZE PICO_FLASH_SIZE_BYTES // Total flash size on the Pico
 
-// Function: flash_write_safe
-// Writes data to flash memory at a specified offset, ensuring safety checks.
-//
-// Parameters:
-// - offset: The offset from FLASH_TARGET_OFFSET where data is to be written.
-// - data: Pointer to the data to be written.
-// - data_len: Length of the data to be written.
+// Safely writes data to flash memory
 void flash_write_safe(uint32_t offset, const uint8_t *data, size_t data_len) {
     uint32_t flash_offset = FLASH_TARGET_OFFSET + offset;
 
-    // Bounds Checking
+    // Bounds check to prevent overflow into critical firmware areas
     if (flash_offset + data_len > FLASH_SIZE) {
         printf("Error: Write operation exceeds flash memory limit.\n");
         return;
     }
 
-    // Disable interrupts to prevent conflicts
+    // Disable interrupts to avoid interference during flash operations
     uint32_t ints = save_and_disable_interrupts();
 
-    // Erase the flash sector before writing
+    // Erase memory before writing (required by flash architecture)
     flash_range_erase(flash_offset, data_len);
 
-    // Write data to flash memory
+    // Write the new data to flash
     flash_range_program(flash_offset, data, data_len);
 
-    // Restore interrupts
-    restore_interrupts(ints);
+    restore_interrupts(ints); // Restore normal interrupt behavior
+    printf("Flash write successful! Sector %u.\n", offset);
 }
 
-// Function: flash_read_safe
-// Reads data from flash memory into a buffer.
-//
-// Parameters:
-// - offset: The offset from FLASH_TARGET_OFFSET where data is to be read.
-// - buffer: Pointer to the buffer where read data will be stored.
-// - buffer_len: Number of bytes to read.
+// Safely reads data from flash memory
 void flash_read_safe(uint32_t offset, uint8_t *buffer, size_t buffer_len) {
     uint32_t flash_offset = FLASH_TARGET_OFFSET + offset;
 
-    // Bounds Checking
+    // Prevent read overflow
     if (flash_offset + buffer_len > FLASH_SIZE) {
         printf("Error: Read operation exceeds flash memory limit.\n");
         return;
     }
 
-    // Read data from flash memory
+    // Copy data directly from flash address space (XIP)
     memcpy(buffer, (void *)(XIP_BASE + flash_offset), buffer_len);
 }
 
-// Function: flash_erase_safe
-// Erases a sector of the flash memory.
-//
-// Parameters:
-// - offset: The offset from FLASH_TARGET_OFFSET where the erase starts.
+// Safely erases a flash memory sector
 void flash_erase_safe(uint32_t offset) {
     uint32_t flash_offset = FLASH_TARGET_OFFSET + offset;
 
-    // Bounds Checking
+    // Prevent erase overflow
     if (flash_offset >= FLASH_SIZE) {
         printf("Error: Erase operation is out of bounds.\n");
         return;
     }
 
-    // Disable interrupts before erase
+    // Disable interrupts during flash erase
     uint32_t ints = save_and_disable_interrupts();
 
-    // Erase flash memory sector
+    // Erase the flash sector (sector size defined by SDK)
     flash_range_erase(flash_offset, FLASH_SECTOR_SIZE);
 
-    // Restore interrupts
-    restore_interrupts(ints);
+    restore_interrupts(ints); // Re-enable interrupts
+    printf("Flash erase successful at offset %u.\n", offset);
 }

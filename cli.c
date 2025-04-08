@@ -5,51 +5,35 @@
 #include <string.h>
 #include "custom_fgets.h"
 
-// Function: execute_command
-// Parses and executes commands related to flash memory operations.
-//
-// Parameters:
-// - command: A string containing the command and its arguments.
-//
-// The function supports the following commands:
-// - FLASH_WRITE: Writes data to flash memory.
-// - FLASH_READ: Reads data from flash memory.
-// - FLASH_ERASE: Erases a sector of flash memory.
-//
-// Each command expects specific arguments following the command name.
+// Parses user input and dispatches flash operations accordingly
 void execute_command(char *command) {
-    // Split the command string into tokens
-    char *token = strtok(command, " ");
+    char *token = strtok(command, " "); // Tokenize the command input
 
-    // Check for an empty or invalid command
     if (token == NULL) {
         printf("\nInvalid command\n");
         return;
     }
 
-    // Handle the FLASH_WRITE command
+    // Command: FLASH_WRITE <address> "data"
     if (strcmp(token, "FLASH_WRITE") == 0) {
-        // Parse the address
-        token = strtok(NULL, " ");
+        token = strtok(NULL, " "); // Get address
         if (token == NULL) {
             printf("\nFLASH_WRITE requires an address and data\n");
             return;
         }
-        uint32_t address = atoi(token);
+        uint32_t address = atoi(token); // Convert address to integer
 
-        // Parse the data, assuming it's enclosed in quotes
-        token = strtok(NULL, "\"");
+        token = strtok(NULL, "\""); // Get data within quotes
         if (token == NULL) {
             printf("\nInvalid data format for FLASH_WRITE\n");
             return;
         }
 
-        // Execute the write operation
-        flash_write_safe(address, (uint8_t *)token, strlen(token));
+        flash_write_safe(address, (uint8_t *)token, strlen(token)); // Execute write
     }
-    // Handle the FLASH_READ command
+
+    // Command: FLASH_READ <address> <length>
     else if (strcmp(token, "FLASH_READ") == 0) {
-        // Parse the address
         token = strtok(NULL, " ");
         if (token == NULL) {
             printf("\nFLASH_READ requires an address and length\n");
@@ -57,7 +41,6 @@ void execute_command(char *command) {
         }
         uint32_t address = atoi(token);
 
-        // Parse the length of data to read
         token = strtok(NULL, " ");
         if (token == NULL) {
             printf("\nInvalid length for FLASH_READ\n");
@@ -65,27 +48,25 @@ void execute_command(char *command) {
         }
         size_t length = atoi(token);
 
-        // Prepare the buffer and execute the read operation
-        uint8_t buffer[length];
+        uint8_t buffer[length + 1]; // Allocate buffer (+1 to null-terminate safely)
         flash_read_safe(address, buffer, length);
+        buffer[length] = '\0';
 
-        // Output the read data
-        printf("\nData: %s\n", buffer);
+        printf("\nData: %s\n", buffer); // Print retrieved data
     }
-    // Handle the FLASH_ERASE command
+
+    // Command: FLASH_ERASE <address>
     else if (strcmp(token, "FLASH_ERASE") == 0) {
-        // Parse the address
         token = strtok(NULL, " ");
         if (token == NULL) {
             printf("FLASH_ERASE requires an address\n");
             return;
         }
         uint32_t address = atoi(token);
-
-        // Execute the erase operation
-        flash_erase_safe(address);
+        flash_erase_safe(address); // Execute erase
     }
-    // Handle unknown commands
+
+    // Unknown command handler
     else {
         printf("\nUnknown command\n");
     }
